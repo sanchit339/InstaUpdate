@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-notion-bg: #ffffff;
+  --color-notion-surface: #f7f7f5;
+  --color-notion-border: rgba(55, 53, 47, 0.09);
+  --color-notion-text: #37352f;
+  --color-notion-text-light: rgba(55, 53, 47, 0.65);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-notion-bg);
+  color: var(--color-notion-text);
+  font-family: var(--font-sans);
+}
