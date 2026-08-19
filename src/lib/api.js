@@ -4,7 +4,7 @@ export function apiOrigin() {
 }
 
 export function extractEndpoint(url) {
-  const endpoint = new URL('/api/v1/extract', apiOrigin() || 'http://localhost:5173')
+  const endpoint = new URL('/api/v1/extract', apiOrigin() || 'http://localhost:4321')
   if (url) endpoint.searchParams.set('url', url)
   return endpoint.toString()
 }

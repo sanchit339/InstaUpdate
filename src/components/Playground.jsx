@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { Search, Copy, Check } from 'lucide-react'
 import { motion } from 'framer-motion'
-import PreviewCard from '../components/PreviewCard.jsx'
+import PreviewCard from './PreviewCard.jsx'
 import { extractEndpoint, extractUrl } from '../lib/api.js'
 
 export default function Playground() {
-  const [params] = useSearchParams()
-  const [url, setUrl] = useState(params.get('url') || '')
+  const [url, setUrl] = useState('')
   const [isFetching, setIsFetching] = useState(false)
   const [data, setData] = useState(null)
   const [meta, setMeta] = useState(null)
@@ -38,9 +36,11 @@ export default function Playground() {
   }
 
   useEffect(() => {
-    const initial = params.get('url')
-    if (initial) runExtract(initial)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const initial = new URLSearchParams(window.location.search).get('url') || ''
+    if (initial) {
+      setUrl(initial)
+      runExtract(initial)
+    }
   }, [])
 
   const copyJson = async () => {

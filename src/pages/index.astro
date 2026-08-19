@@ -1,0 +1,139 @@
+---
+import { ArrowRight, KeyRound, CreditCard, Gauge, Code2, Heart, Image } from 'lucide-react'
+import Layout from '../layouts/Layout.astro'
+import HomeCurl from '../components/HomeCurl.jsx'
+import CodeBlock from '../components/CodeBlock.jsx'
+
+const features = [
+  {
+    icon: KeyRound,
+    title: 'No API key',
+    body: 'Call the endpoint from a browser, script, or backend. CORS is open.',
+  },
+  {
+    icon: CreditCard,
+    title: 'No paid plan',
+    body: 'There is no Pro tier hiding behind this. The product is the free API.',
+  },
+  {
+    icon: Heart,
+    title: 'Instagram stats',
+    body: 'Pull likes, comments, username, caption, and the preview image from a post URL.',
+  },
+  {
+    icon: Image,
+    title: 'Any public link',
+    body: 'Works as a general Open Graph extractor too — titles, images, descriptions.',
+  },
+]
+---
+
+<Layout>
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-notion-border bg-notion-surface px-3 py-1 text-xs font-medium text-notion-text-light">
+        Completely free public API
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+      </p>
+      <h1 class="text-4xl font-semibold tracking-tight text-notion-text sm:text-5xl">
+        Instagram metadata,
+        <br />
+        without the Instagram API.
+      </h1>
+      <p class="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-notion-text-light">
+        Paste a post URL. Get likes, comments, images, and Open Graph JSON when the page publishes them. No signup, no key, no credit card — ever.
+      </p>
+
+      <form
+        action="/playground"
+        method="get"
+        class="mx-auto mt-8 flex max-w-xl gap-2 rounded-xl border border-notion-border bg-white p-1.5 shadow-sm"
+      >
+        <input
+          type="url"
+          name="url"
+          placeholder="Paste an Instagram post URL"
+          class="min-w-0 flex-1 rounded-lg bg-transparent px-3 py-2.5 text-sm outline-none"
+        />
+        <button
+          type="submit"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-[#37352f] px-4 py-2 text-sm font-medium text-white hover:bg-black"
+        >
+          Fetch
+          <ArrowRight size={14} />
+        </button>
+      </form>
+
+      <div class="mt-4 flex justify-center gap-4 text-sm">
+        <a href="/docs" class="text-notion-text-light hover:text-notion-text">Read the API docs</a>
+        <span class="text-notion-border">·</span>
+        <a href="/playground" class="text-notion-text-light hover:text-notion-text">Open playground</a>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-3xl">
+      <div class="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-notion-text-light">
+        <Code2 size={12} />
+        One GET request
+      </div>
+      <HomeCurl client:load />
+    </div>
+  </section>
+
+  <section class="border-t border-notion-border bg-notion-surface/60">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      {
+        features.map(({ icon: Icon, title, body }) => (
+          <div class="rounded-2xl border border-notion-border bg-white p-5">
+            <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-notion-border bg-notion-surface">
+              <Icon size={16} />
+            </div>
+            <h2 class="text-sm font-semibold">{title}</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-notion-text-light">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight">Fair-use, not a paywall.</h2>
+        <p class="mt-3 text-sm leading-relaxed text-notion-text-light">
+          The API is public and free. To keep it that way for everyone, each IP gets 60 requests per hour. Responses are cached for a few minutes. That is the whole business model: there isn’t one.
+        </p>
+        <ul class="mt-6 space-y-3 text-sm">
+          {
+            [
+              'GET /api/v1/extract?url=…',
+              'JSON with likes, comments, image, author',
+              'Rate-limit headers on every response',
+              'Self-host in one command if you want your own instance',
+            ].map((item) => (
+              <li class="flex items-start gap-2">
+                <Gauge size={14} className="mt-0.5 text-[#e1306c]" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <CodeBlock
+        client:load
+        code={`{
+  "success": true,
+  "data": {
+    "url": "https://www.instagram.com/p/…",
+    "title": "Name (@user) • Instagram",
+    "username": "user",
+    "likes": "163",
+    "comments": "7",
+    "image": "https://…",
+    "description": "163 likes, 7 comments - user on…"
+  }
+}`}
+      />
+    </div>
+  </section>
+</Layout>

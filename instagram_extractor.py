@@ -2,7 +2,7 @@ import json
 import urllib.parse
 import urllib.request
 
-DEFAULT_API = "http://localhost:5173/api/v1/extract"
+DEFAULT_API = "http://localhost:4321/api/v1/extract"
 
 
 def extract_instagram_stats(instagram_url: str, api_base: str = DEFAULT_API) -> dict:
