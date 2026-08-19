@@ -1,16 +1,95 @@
-# React + Vite
+# InstaUpdate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **completely free** Instagram metadata API. No accounts, no API keys, no paid plan.
 
-Currently, two official plugins are available:
+Paste a public Instagram URL (or any public page). Get likes, comments, images, and Open Graph JSON.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+curl "http://localhost:5173/api/v1/extract?url=https://www.instagram.com/p/SHORTCODE/"
+```
 
-## React Compiler
+## What you get
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Public `GET /api/v1/extract?url=` endpoint with CORS open
+- Playground UI for preview cards + raw JSON
+- Docs page with curl, JavaScript, and Python examples
+- 60 requests / hour / IP on a public instance (fair use, not a paywall)
+- 5-minute response cache
+- SSRF guards (no localhost / private IPs)
 
-## Expanding the ESLint configuration
+This is **not** the official Instagram Graph API. It reads public Open Graph metadata.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally (free)
+
+Needs Node 18+.
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173).
+
+```bash
+npm run build
+npm start
+```
+
+Production listens on `PORT` (default `3000`).
+
+## API
+
+| Method | Path | Auth |
+| --- | --- | --- |
+| `GET` | `/api/v1/extract?url={url}` | None |
+| `GET` | `/api/v1/health` | None |
+
+Successful extract:
+
+```json
+{
+  "success": true,
+  "data": {
+    "url": "https://www.instagram.com/p/…",
+    "title": "Name (@user) • Instagram",
+    "username": "user",
+    "likes": "163",
+    "comments": "7",
+    "image": "https://…",
+    "description": "163 likes, 7 comments - user on…"
+  },
+  "meta": { "cached": false, "source": "direct" }
+}
+```
+
+Rate-limit headers: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`.
+
+Optional env:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `3000` (prod) / `5173` (dev) | Server port |
+| `RATE_LIMIT_PER_HOUR` | `60` | Fair-use cap |
+| `MICROLINK_API_KEY` | unset | Optional fallback provider key |
+| `META_ACCESS_TOKEN` | unset | Optional Meta app token for official Instagram oEmbed |
+
+Instagram often serves a login wall instead of public Open Graph tags. When that happens the API returns `422` rather than fake homepage metadata. Other sites that publish OG tags work without extra config.
+
+## Deploy for $0
+
+Any host that can run a Node server or Docker works: Fly.io, Railway, Render, a VPS, Oracle Cloud free tier.
+
+```bash
+docker build -t instaupdate .
+docker run -p 3000:3000 instaupdate
+```
+
+There is no Stripe, no auth provider, and no database. One process is the whole product.
+
+## Python helper
+
+```bash
+python instagram_extractor.py
+```
+
+Points at the local API by default (`http://localhost:5173/api/v1/extract`).
