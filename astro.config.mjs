@@ -8,8 +8,16 @@ const adapter = process.env.VERCEL
   ? vercel()
   : node({ mode: 'standalone' })
 
+const site =
+  process.env.PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'http://localhost:4321')
+
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'http://localhost:4321',
+  site,
   trailingSlash: 'never',
   adapter,
   integrations: [react()],

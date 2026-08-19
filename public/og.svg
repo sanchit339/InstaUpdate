@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f7f7f5"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#ffffff" stroke="#ecebe9"/>
+
+  <g transform="translate(88, 96)">
+    <rect width="56" height="56" rx="14" fill="#f7f7f5" stroke="#ecebe9"/>
+    <path d="M16 28c0-5 4-9 9-9h6" stroke="#37352f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M40 30c0 5-4 9-9 9h-6" stroke="#37352f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="39" cy="18" r="4.2" fill="#e1306c"/>
+  </g>
+  <text x="160" y="132" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#37352f">InstaUpdate</text>
+  <rect x="360" y="108" width="128" height="28" rx="14" fill="#f7f7f5" stroke="#ecebe9"/>
+  <text x="424" y="127" text-anchor="middle" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#6f6d68">Free forever</text>
+
+  <text x="88" y="240" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#37352f">Instagram metadata,</text>
+  <text x="88" y="306" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#37352f">without the API.</text>
+  <text x="88" y="362" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="22" fill="#6f6d68">Likes, comments, images, JSON. No key.</text>
+
+  <rect x="88" y="430" width="168" height="48" rx="10" fill="#37352f"/>
+  <text x="172" y="461" text-anchor="middle" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#ffffff">Try it free</text>
+  <text x="276" y="461" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#6f6d68">GET /api/v1/extract</text>
+
+  <g transform="translate(790, 140)">
+    <rect width="270" height="360" rx="24" fill="#e5e5ea"/>
+    <clipPath id="card">
+      <rect width="270" height="360" rx="24"/>
+    </clipPath>
+    <g clip-path="url(#card)">
+      <rect width="270" height="250" fill="url(#ig)"/>
+      <rect y="250" width="270" height="110" fill="#ffffff"/>
+    </g>
+    <rect x="16" y="18" width="16" height="16" rx="3" fill="#ffffff"/>
+    <text x="40" y="31" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff">Instagram</text>
+    <text x="20" y="286" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#37352f">163 likes · 7 comments</text>
+    <text x="20" y="312" font-family="ui-sans-serif, system-ui, Helvetica, Arial, sans-serif" font-size="13" fill="#6f6d68">Public Open Graph preview</text>
+  </g>
+
+  <defs>
+    <linearGradient id="ig" x1="0" y1="0" x2="270" y2="250">
+      <stop offset="0%" stop-color="#f58529"/>
+      <stop offset="40%" stop-color="#dd2a7b"/>
+      <stop offset="75%" stop-color="#8134af"/>
+      <stop offset="100%" stop-color="#515bd4"/>
+    </linearGradient>
+  </defs>
+</svg>
